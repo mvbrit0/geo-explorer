@@ -1,0 +1,342 @@
+[
+  {
+    "language": "JavaScript",
+    "levels": {
+      "iniciante": [
+        {
+          "id": "js-sum-even-numbers",
+          "title": "Soma dos números pares",
+          "description": "Implemente uma função que receba um array de números inteiros e retorne a soma dos valores pares.",
+          "requirements": [
+            "Retorne 0 quando o array estiver vazio.",
+            "Não altere o array recebido."
+          ],
+          "example": {
+            "input": [1, 2, 3, 4, 5, 6],
+            "output": 12
+          }
+        },
+        {
+          "id": "js-count-vowels",
+          "title": "Contagem de vogais",
+          "description": "Implemente uma função que conte as vogais de uma string, sem diferenciar maiúsculas de minúsculas.",
+          "requirements": [
+            "Considere a, e, i, o e u como vogais.",
+            "Retorne 0 para uma string vazia."
+          ],
+          "example": {
+            "input": "Geo Explorer",
+            "output": 5
+          }
+        }
+      ],
+      "intermediário": [
+        {
+          "id": "js-group-by-category",
+          "title": "Agrupamento por categoria",
+          "description": "Implemente uma função que agrupe uma lista de objetos pelo valor da propriedade category.",
+          "requirements": [
+            "Retorne um objeto cujas chaves são as categorias.",
+            "Mantenha a ordem dos itens dentro de cada grupo."
+          ],
+          "example": {
+            "input": [
+              { "name": "Mapa", "category": "navegação" },
+              { "name": "Bússola", "category": "navegação" },
+              { "name": "Garrafa", "category": "equipamento" }
+            ],
+            "output": {
+              "navegação": [
+                { "name": "Mapa", "category": "navegação" },
+                { "name": "Bússola", "category": "navegação" }
+              ],
+              "equipamento": [
+                { "name": "Garrafa", "category": "equipamento" }
+              ]
+            }
+          }
+        },
+        {
+          "id": "js-validate-brackets",
+          "title": "Validador de delimitadores",
+          "description": "Implemente uma função que determine se os delimitadores (), [] e {} de uma string estão corretamente balanceados e aninhados.",
+          "requirements": [
+            "Ignore todos os caracteres que não sejam delimitadores.",
+            "Retorne false para delimitadores fechados na ordem errada ou deixados abertos."
+          ],
+          "example": {
+            "input": "({[]})",
+            "output": true
+          }
+        }
+      ],
+      "avançado": [
+        {
+          "id": "js-async-task-pool",
+          "title": "Execução assíncrona com limite",
+          "description": "Implemente uma função que receba uma lista de tarefas assíncronas e um limite de concorrência, executando no máximo esse número de tarefas ao mesmo tempo.",
+          "requirements": [
+            "Retorne os resultados na mesma ordem das tarefas recebidas.",
+            "Rejeite a operação se alguma tarefa falhar.",
+            "Valide que o limite de concorrência seja um inteiro positivo."
+          ],
+          "example": {
+            "input": {
+              "tasks": ["tarefa1", "tarefa2", "tarefa3"],
+              "concurrency": 2
+            },
+            "output": ["resultado1", "resultado2", "resultado3"]
+          }
+        },
+        {
+          "id": "js-lru-cache",
+          "title": "Cache LRU",
+          "description": "Implemente um cache LRU (least recently used) com capacidade máxima definida no construtor.",
+          "requirements": [
+            "Ofereça operações get(key) e put(key, value).",
+            "Atualize a recência de uma chave quando ela for consultada ou atualizada.",
+            "Ao exceder a capacidade, remova a chave menos recentemente usada."
+          ],
+          "example": {
+            "input": [
+              "put(a, 1)",
+              "put(b, 2)",
+              "get(a)",
+              "put(c, 3)",
+              "get(b)"
+            ],
+            "output": [1, null]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "language": "Python",
+    "levels": {
+      "iniciante": [
+        {
+          "id": "py-temperature-conversion",
+          "title": "Conversor de temperatura",
+          "description": "Implemente uma função que converta uma temperatura de Celsius para Fahrenheit.",
+          "requirements": [
+            "Use a fórmula Fahrenheit = Celsius * 9 / 5 + 32.",
+            "Retorne o resultado como número."
+          ],
+          "example": {
+            "input": 25,
+            "output": 77
+          }
+        },
+        {
+          "id": "py-count-words",
+          "title": "Contagem de palavras",
+          "description": "Implemente uma função que conte quantas palavras existem em uma frase.",
+          "requirements": [
+            "Considere palavras separadas por um ou mais espaços.",
+            "Retorne 0 para uma frase vazia ou composta apenas por espaços."
+          ],
+          "example": {
+            "input": "Trilhas conectam pessoas e lugares",
+            "output": 5
+          }
+        }
+      ],
+      "intermediário": [
+        {
+          "id": "py-inventory-summary",
+          "title": "Resumo de inventário",
+          "description": "Implemente uma função que receba uma lista de itens com nome e quantidade e retorne a quantidade total por nome.",
+          "requirements": [
+            "Some as quantidades de itens com o mesmo nome.",
+            "Não modifique a lista recebida."
+          ],
+          "example": {
+            "input": [
+              { "name": "água", "quantity": 2 },
+              { "name": "lanterna", "quantity": 1 },
+              { "name": "água", "quantity": 3 }
+            ],
+            "output": {
+              "água": 5,
+              "lanterna": 1
+            }
+          }
+        },
+        {
+          "id": "py-merge-intervals",
+          "title": "União de intervalos",
+          "description": "Implemente uma função que combine intervalos sobrepostos ou adjacentes, representados por pares de início e fim.",
+          "requirements": [
+            "Retorne os intervalos ordenados pelo início.",
+            "Intervalos que se sobrepõem devem ser unidos."
+          ],
+          "example": {
+            "input": [[1, 3], [2, 6], [8, 10], [10, 12]],
+            "output": [[1, 6], [8, 12]]
+          }
+        }
+      ],
+      "avançado": [
+        {
+          "id": "py-shortest-path",
+          "title": "Menor caminho em um grafo",
+          "description": "Implemente uma função que encontre o menor caminho entre dois nós em um grafo não direcionado e sem pesos.",
+          "requirements": [
+            "Receba o grafo como um mapeamento de nós para listas de vizinhos.",
+            "Retorne a lista de nós do caminho mais curto.",
+            "Retorne uma lista vazia se não existir caminho."
+          ],
+          "example": {
+            "input": {
+              "graph": {
+                "A": ["B", "C"],
+                "B": ["A", "D"],
+                "C": ["A", "D"],
+                "D": ["B", "C"]
+              },
+              "start": "A",
+              "end": "D"
+            },
+            "output": ["A", "B", "D"]
+          }
+        },
+        {
+          "id": "py-expiring-cache",
+          "title": "Cache com expiração",
+          "description": "Implemente um cache em memória no qual cada entrada expira após um tempo de vida configurável.",
+          "requirements": [
+            "Ofereça operações para inserir, consultar e remover chaves.",
+            "Uma chave expirada deve ser tratada como inexistente.",
+            "Permita injetar um relógio ou instante atual para facilitar os testes."
+          ],
+          "example": {
+            "input": {
+              "set": ["trilha-1", "dados", 60],
+              "getAfterSeconds": 61
+            },
+            "output": null
+          }
+        }
+      ]
+    }
+  },
+  {
+    "language": "Java",
+    "levels": {
+      "iniciante": [
+        {
+          "id": "java-positive-numbers",
+          "title": "Filtragem de números positivos",
+          "description": "Implemente um método que receba uma lista de inteiros e devolva apenas os valores positivos.",
+          "requirements": [
+            "Mantenha a ordem original dos valores.",
+            "Não inclua zero no resultado.",
+            "Não modifique a lista recebida."
+          ],
+          "example": {
+            "input": [-2, 0, 4, 7, -1],
+            "output": [4, 7]
+          }
+        },
+        {
+          "id": "java-word-initials",
+          "title": "Iniciais de um nome",
+          "description": "Implemente um método que receba um nome completo e retorne suas iniciais em letras maiúsculas, separadas por pontos.",
+          "requirements": [
+            "Ignore espaços extras no início, no fim e entre palavras.",
+            "Retorne uma string vazia para uma entrada sem palavras."
+          ],
+          "example": {
+            "input": "  Ada   Lovelace ",
+            "output": "A.L."
+          }
+        }
+      ],
+      "intermediário": [
+        {
+          "id": "java-library-catalog",
+          "title": "Catálogo de biblioteca",
+          "description": "Crie uma classe de catálogo que permita adicionar livros, buscar por ISBN e listar os livros em ordem alfabética de título.",
+          "requirements": [
+            "Não permita ISBN duplicado.",
+            "Retorne uma indicação clara quando um ISBN não for encontrado.",
+            "A listagem não deve alterar a ordem interna de armazenamento."
+          ],
+          "example": {
+            "input": [
+              "adicionar(ISBN-2, Zonas)",
+              "adicionar(ISBN-1, Aventuras)",
+              "listar()"
+            ],
+            "output": ["Aventuras", "Zonas"]
+          }
+        },
+        {
+          "id": "java-word-frequency",
+          "title": "Frequência de palavras",
+          "description": "Implemente um método que conte as ocorrências de cada palavra em um texto.",
+          "requirements": [
+            "Ignore diferenças entre maiúsculas e minúsculas.",
+            "Desconsidere pontuação nas extremidades das palavras.",
+            "Retorne um mapa de palavra para quantidade."
+          ],
+          "example": {
+            "input": "Java, java e código!",
+            "output": {
+              "java": 2,
+              "e": 1,
+              "código": 1
+            }
+          }
+        }
+      ],
+      "avançado": [
+        {
+          "id": "java-thread-safe-counter",
+          "title": "Contador concorrente seguro",
+          "description": "Implemente um contador que possa ser incrementado por várias threads sem perder atualizações.",
+          "requirements": [
+            "Forneça operações para incrementar e consultar o valor.",
+            "Garanta a segurança das operações concorrentes.",
+            "Demonstre o comportamento com várias threads executando incrementos."
+          ],
+          "example": {
+            "input": {
+              "threads": 10,
+              "incrementsPerThread": 1000
+            },
+            "output": 10000
+          }
+        },
+        {
+          "id": "java-route-planner",
+          "title": "Planejador de rotas ponderadas",
+          "description": "Implemente um algoritmo que encontre a rota de menor custo entre dois pontos em um grafo direcionado com pesos não negativos.",
+          "requirements": [
+            "Retorne o custo mínimo e a sequência de pontos da rota.",
+            "Informe quando o destino não puder ser alcançado.",
+            "Considere que podem existir várias rotas com o mesmo custo."
+          ],
+          "example": {
+            "input": {
+              "edges": [
+                ["A", "B", 4],
+                ["A", "C", 2],
+                ["C", "B", 1],
+                ["B", "D", 5],
+                ["C", "D", 8]
+              ],
+              "start": "A",
+              "end": "D"
+            },
+            "output": {
+              "cost": 8,
+              "path": ["A", "C", "B", "D"]
+            }
+          }
+        }
+      ]
+    }
+  }
+]

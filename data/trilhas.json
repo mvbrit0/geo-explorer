@@ -1,0 +1,164 @@
+[
+  {
+    "id": "javascript",
+    "name": "JavaScript",
+    "levels": {
+      "iniciante": {
+        "modules": [
+          {
+            "title": "Primeiros passos com JavaScript",
+            "description": "Conheça a linguagem e execute seu primeiro programa."
+          },
+          {
+            "title": "Variáveis e tipos de dados",
+            "description": "Armazene informações e trabalhe com tipos primitivos."
+          },
+          {
+            "title": "Decisões e repetições",
+            "description": "Use condicionais e laços para controlar o fluxo do programa."
+          }
+        ]
+      },
+      "intermediário": {
+        "modules": [
+          {
+            "title": "Funções e escopo",
+            "description": "Organize código em funções e entenda o escopo das variáveis."
+          },
+          {
+            "title": "Arrays e objetos",
+            "description": "Estruture e transforme coleções de dados."
+          },
+          {
+            "title": "Programação assíncrona",
+            "description": "Trabalhe com Promises e operações assíncronas."
+          }
+        ]
+      },
+      "avançado": {
+        "modules": [
+          {
+            "title": "Padrões de projeto",
+            "description": "Aplique padrões para resolver problemas comuns de arquitetura."
+          },
+          {
+            "title": "Desempenho e memória",
+            "description": "Analise gargalos e otimize o uso de recursos."
+          },
+          {
+            "title": "Testes e qualidade",
+            "description": "Projete testes automatizados para aplicações JavaScript."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "python",
+    "name": "Python",
+    "levels": {
+      "iniciante": {
+        "modules": [
+          {
+            "title": "Introdução ao Python",
+            "description": "Configure o ambiente e escreva seus primeiros comandos."
+          },
+          {
+            "title": "Dados e variáveis",
+            "description": "Conheça tipos básicos, variáveis e operações."
+          },
+          {
+            "title": "Fluxo do programa",
+            "description": "Use condicionais e estruturas de repetição."
+          }
+        ]
+      },
+      "intermediário": {
+        "modules": [
+          {
+            "title": "Funções e módulos",
+            "description": "Crie funções reutilizáveis e organize código em módulos."
+          },
+          {
+            "title": "Coleções Python",
+            "description": "Trabalhe com listas, dicionários, conjuntos e tuplas."
+          },
+          {
+            "title": "Arquivos e exceções",
+            "description": "Leia e grave arquivos e trate erros de execução."
+          }
+        ]
+      },
+      "avançado": {
+        "modules": [
+          {
+            "title": "Programação orientada a objetos",
+            "description": "Modele soluções com classes, composição e herança."
+          },
+          {
+            "title": "Concorrência e tarefas assíncronas",
+            "description": "Explore threads, processos e programação assíncrona."
+          },
+          {
+            "title": "Testes e empacotamento",
+            "description": "Teste projetos e prepare pacotes Python reutilizáveis."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "java",
+    "name": "Java",
+    "levels": {
+      "iniciante": {
+        "modules": [
+          {
+            "title": "Primeiro programa Java",
+            "description": "Conheça a JVM e compile uma aplicação simples."
+          },
+          {
+            "title": "Tipos e variáveis",
+            "description": "Declare variáveis e use os tipos fundamentais da linguagem."
+          },
+          {
+            "title": "Condições e laços",
+            "description": "Controle a execução com condicionais e repetições."
+          }
+        ]
+      },
+      "intermediário": {
+        "modules": [
+          {
+            "title": "Classes e objetos",
+            "description": "Crie classes e instancie objetos para modelar conceitos."
+          },
+          {
+            "title": "Coleções e genéricos",
+            "description": "Armazene dados em coleções com segurança de tipos."
+          },
+          {
+            "title": "Exceções e entrada e saída",
+            "description": "Trate erros e leia ou grave dados em arquivos."
+          }
+        ]
+      },
+      "avançado": {
+        "modules": [
+          {
+            "title": "Concorrência em Java",
+            "description": "Coordene tarefas e recursos compartilhados com segurança."
+          },
+          {
+            "title": "Padrões e arquitetura",
+            "description": "Estruture aplicações usando princípios e padrões de projeto."
+          },
+          {
+            "title": "Testes e desempenho",
+            "description": "Automatize testes e avalie o desempenho da aplicação."
+          }
+        ]
+      }
+    }
+  }
+]
