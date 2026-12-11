@@ -89,30 +89,36 @@ O PDF usa a data atual, recebe um nome de arquivo único e é salvo em
 
 ## API REST
 
-Inicie o servidor:
-
-```sh
-npm run server
-```
-
-Por padrão, a API escuta somente em `127.0.0.1:3000`. É possível alterar a porta
-com `PORT` e a interface de rede com `HOST`. No PowerShell:
+Configure um token seguro no ambiente e inicie o servidor. O comando de exemplo
+gera um token aleatório de 32 bytes:
 
 ```powershell
-$env:PORT = "3001"
+$env:API_TOKEN = node -p "require('node:crypto').randomBytes(32).toString('hex')"
 npm run server
 ```
 
-> A API não tem autenticação nem limitação de requisições. O padrão local é
-> intencional; antes de expô-la a uma rede pública, implemente controles de
-> acesso e proteção contra abuso.
+`API_TOKEN` é obrigatório e deve ter pelo menos 32 bytes. Gere um token
+criptograficamente seguro e mantenha-o apenas no ambiente local; não o salve no
+repositório. Por padrão, a API escuta somente em `127.0.0.1:3000`. É possível
+alterar a porta com `PORT` e a interface de rede com `HOST`.
+
+Todas as rotas exigem o cabeçalho `Authorization: Bearer <API_TOKEN>`. A API
+limita cada endereço IP a 100 requisições por janela de 15 minutos e restringe
+o corpo JSON a 10 KB. O contador de requisições fica em memória; implantações
+com várias instâncias devem usar um armazenamento compartilhado para o limite.
+
+No PowerShell, configure o cabeçalho uma vez antes de chamar as rotas:
+
+```powershell
+$headers = @{ Authorization = "Bearer $env:API_TOKEN" }
+```
 
 ### `GET /trilhas`
 
 Retorna `{ "trilhas": [...] }` com as trilhas cadastradas:
 
 ```powershell
-Invoke-RestMethod -Uri http://127.0.0.1:3000/trilhas
+Invoke-RestMethod -Uri http://127.0.0.1:3000/trilhas -Headers $headers
 ```
 
 ### `GET /desafio`
@@ -120,7 +126,9 @@ Invoke-RestMethod -Uri http://127.0.0.1:3000/trilhas
 Recebe `tecnologia` e `nivel` como parâmetros de consulta:
 
 ```powershell
-Invoke-RestMethod -Uri "http://127.0.0.1:3000/desafio?tecnologia=Python&nivel=iniciante"
+Invoke-RestMethod `
+  -Uri "http://127.0.0.1:3000/desafio?tecnologia=Python&nivel=iniciante" `
+  -Headers $headers
 ```
 
 Retorna um desafio. Parâmetros ausentes ou vazios recebem `400`; tecnologia ou
@@ -139,6 +147,7 @@ $body = @{
 
 Invoke-RestMethod -Method Post `
   -Uri http://127.0.0.1:3000/certificado `
+  -Headers $headers `
   -ContentType "application/json" `
   -Body $body
 ```
@@ -168,14 +177,14 @@ npm test
 ```
 
 Os testes cobrem as funções de trilha, desafio e certificado, além das rotas
-principais da API. O PDFKit é isolado por mock nos testes unitários; a geração
-real pode ser verificada pelo comando `certificado`.
+principais da API, incluindo autenticação e limitação de requisições. O teste
+unitário isola o PDFKit com mock; um teste de integração gera um PDF real em um
+processo Node separado e verifica sua estrutura.
 
 ## Estrutura do projeto
 
 ```text
 bin/geo-explorer.js       Comandos Commander
-commands/                 Comandos auxiliares
 data/                     Trilhas e desafios em JSON
 server/app.js             Rotas Express
 server/index.js           Inicialização da API
@@ -191,14 +200,15 @@ docs/                     Documentação complementar
 - Leitura de JSON, validação de entradas e tratamento de erros HTTP.
 - Uso de Promises e streams para operações assíncronas e gravação de PDFs.
 - Testes de funções e rotas, incluindo isolamento de dependências externas.
+- Autenticação Bearer, limitação de requisições e limites para corpos JSON.
 - Considerações de privacidade: certificados locais não são versionados.
 
 ## Próximas melhorias
 
 - Persistir trilhas, desafios e certificados em um banco de dados.
-- Adicionar autenticação, autorização e limitação de requisições à API.
+- Adicionar autorização por perfil e suporte a armazenamento externo de segredos.
 - Criar uma rota segura para baixar certificados emitidos.
-- Incluir testes de integração com PDFKit real e validação visual dos PDFs.
+- Adicionar validação visual automatizada dos PDFs.
 
 ## Licença
 

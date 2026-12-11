@@ -4,8 +4,6 @@
 geo-explorer/
 ├── bin/
 │   └── geo-explorer.js
-├── commands/
-│   └── query-trails.js
 ├── certificates/
 │   └── # PDFs gerados localmente
 ├── data/
@@ -28,11 +26,12 @@ geo-explorer/
 
 ## Responsabilidades
 
-- `commands/`: comandos auxiliares, incluindo a consulta interativa de trilhas.
 - `bin/geo-explorer.js`: define os subcomandos `trilha`, `desafio` e
   `certificado` usando Commander e delega às funções correspondentes em
   `server/`.
 - `server/app.js` e `server/index.js`: definem e iniciam a API Express.
+- A API exige um token Bearer, limita requisições por IP e restringe corpos JSON
+  a 10 KB.
 - `server/`: regras de negócio e operações reutilizáveis, separadas por domínio.
 - `server/challenges.js`: seleção de um desafio aleatório por tecnologia e nível.
 - `server/certificates.js`: geração e gravação de certificados em PDF.
@@ -40,7 +39,8 @@ geo-explorer/
   incluídos no controle de versão.
 - `data/`: dados locais em JSON durante a etapa inicial; `trilhas.json` contém
   as trilhas e `challenges.json` contém os desafios por linguagem e nível.
-- `tests/`: testes unitários em Jest correspondentes aos módulos de `server/`.
+- `tests/`: testes unitários e de integração em Jest para os módulos de `server/`
+  e as rotas da API.
 - `docs/`: documentação de uso, decisões e formatos de dados.
 
 ## Uso da CLI
