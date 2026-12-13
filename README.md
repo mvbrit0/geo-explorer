@@ -1,25 +1,28 @@
 # Geo-Explorer
 
-Geo-Explorer é uma aplicação de aprendizado de programação com interface web,
-API REST e CLI. O catálogo unificado contém trilhas e desafios práticos para
-Java, JavaScript e Python. Também é possível gerar e baixar
+## O que é
+
+Geo-Explorer é um projeto de portfólio para explorar trilhas de aprendizagem e
+sortear desafios de programação para Java, JavaScript e Python. A experiência
+principal é uma CLI com Commander; o projeto também oferece uma API Express e
+uma interface web como integrações complementares. É possível gerar
 certificados demonstrativos em PDF.
 
 > **Projeto de portfólio:** conteúdos e certificados são exemplos educacionais;
 > não representam credenciais oficiais.
 
-## Funcionalidades
+## Melhorias realizadas
 
 - Catálogo JSON único em `data/geodata.json`.
 - Três níveis de aprendizagem por tecnologia: iniciante, intermediário e
   avançado, com cinco módulos ordenados em cada nível.
 - Dois desafios por tecnologia e nível, com descrição, objetivo e habilidades.
-- API Express com autenticação Bearer, limite de requisições e respostas JSON.
-- Interface Bootstrap 5 que carrega tecnologias, níveis, trilhas e desafios da
-  API.
-- CLI Commander para consultar trilhas, sortear desafios e gerar certificados.
+- Comandos Commander para consultar trilhas, sortear desafios e gerar
+  certificados.
 - Certificados PDF salvos localmente em `certificates/`.
-- Testes Jest de domínio, API e geração real de PDF.
+- Testes Jest para funções, API e geração real de PDF.
+- API Express com autenticação Bearer e limite de requisições, além de uma
+  interface Bootstrap 5 que consome a API.
 
 ## Requisitos
 
@@ -34,9 +37,14 @@ Na raiz do repositório, instale as dependências:
 npm install
 ```
 
-## Executar a aplicação
+## Como executar
 
-Defina um token aleatório com pelo menos 32 bytes e inicie o servidor:
+Para usar os comandos CLI, consulte a ajuda ou execute diretamente os exemplos
+da seção [Como usar os comandos](#como-usar-os-comandos). A CLI não exige
+inicializar o servidor.
+
+Para iniciar a API e a interface web, defina `API_TOKEN` (pelo menos 32 bytes)
+e inicie o servidor:
 
 ```powershell
 $env:API_TOKEN = node -p "require('node:crypto').randomBytes(32).toString('hex')"
@@ -83,9 +91,9 @@ http://127.0.0.1:3000`. O servidor encerra a inicialização se `API_TOKEN` não
 estiver definido. A interface indica a API como desconectada quando uma chamada
 falha e volta a conectá-la quando uma resposta válida chega.
 
-## CLI
+## Como usar os comandos
 
-Os comandos usam Commander:
+Os comandos usam Commander e são executados com `npm run geo-explorer --`:
 
 ```sh
 npm run geo-explorer -- --help
@@ -250,7 +258,7 @@ retornam `401`; limite excedido retorna `429`.
    Para o endpoint POST alternativo, use **Body → raw → JSON** com
    `{"nomeAluno":"Ana Silva","trilhaConcluida":"JavaScript"}`.
 
-## Testes automatizados
+## Como executar os testes
 
 Execute:
 
@@ -261,6 +269,15 @@ npm test
 A suíte cobre leitura do catálogo, seleção de desafios, contratos e erros da
 API, autenticação, rate limit, CORS configurável e emissão de certificado. O
 teste de integração de certificados cria e valida um PDF real.
+
+## O que aprendi
+
+- Organizar dados em JSON e compartilhar a mesma fonte entre CLI e API.
+- Dividir o projeto em comandos, regras de domínio, servidor e interface.
+- Validar entradas e tratar erros sem esconder falhas de operações assíncronas.
+- Testar funções e endpoints com Jest e verificar a geração de um PDF real.
+- Proteger rotas com autenticação, limitar requisições e evitar versionar
+  certificados ou tokens.
 
 ## Estrutura
 

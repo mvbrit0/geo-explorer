@@ -1,7 +1,7 @@
 {
   "name": "geo-explorer",
   "version": "1.0.0",
-  "description": "Projeto Node.js para explorar trilhas e desafios geográficos",
+  "description": "Projeto Node.js para explorar trilhas e desafios de programação",
   "main": "server/app.js",
   "bin": {
     "geo-explorer": "bin/geo-explorer.js"
@@ -13,7 +13,7 @@
   },
   "keywords": [
     "trilhas",
-    "geografia",
+    "programação",
     "desafios"
   ],
   "author": "",
