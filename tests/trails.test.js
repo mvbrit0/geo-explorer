@@ -5,13 +5,13 @@ describe('displayTrail', () => {
     const output = jest.fn();
     const trail = await displayTrail('pYtHoN', output);
 
-    expect(trail.id).toBe('python');
-    expect(JSON.parse(output.mock.calls[0][0]).name).toBe('Python');
+    expect(trail.tecnologia).toBe('Python');
+    expect(JSON.parse(output.mock.calls[0][0]).tecnologia).toBe('Python');
   });
 
   test('informa quando a trilha não existe', async () => {
     await expect(displayTrail('Ruby', jest.fn())).rejects.toThrow(
-      'Trilha "Ruby" não encontrada',
+      'Tecnologia não encontrada',
     );
   });
 });

@@ -1,0 +1,122 @@
+{
+  "Java": {
+    "descricao": "Aprenda Java com a plataforma JVM, programação orientada a objetos e ferramentas usadas em aplicações robustas.",
+    "trilhas": {
+      "iniciante": [
+        { "titulo": "JDK, JVM e primeiro programa", "descricao": "Instale o JDK, compile e execute uma aplicação Java simples." },
+        { "titulo": "Variáveis, tipos e operadores", "descricao": "Declare tipos primitivos, use conversões explícitas e aplique operadores." },
+        { "titulo": "Entrada, saída e formatação", "descricao": "Leia dados com Scanner e formate valores para exibição." },
+        { "titulo": "Condicionais e repetição", "descricao": "Controle o fluxo com if, switch, for, while e do-while." },
+        { "titulo": "Métodos, arrays e depuração", "descricao": "Divida soluções em métodos, percorra arrays e investigue erros no depurador." }
+      ],
+      "intermediario": [
+        { "titulo": "Classes, objetos e construtores", "descricao": "Modele entidades com classes, instâncias e construtores." },
+        { "titulo": "Encapsulamento e composição", "descricao": "Proteja estado com modificadores e componha objetos com responsabilidades claras." },
+        { "titulo": "Herança e polimorfismo", "descricao": "Reutilize comportamento por herança e trabalhe com tipos polimórficos." },
+        { "titulo": "Interfaces e classes abstratas", "descricao": "Defina contratos e abstrações para implementações intercambiáveis." },
+        { "titulo": "Collections, generics e exceções", "descricao": "Use List, Set, Map, tipos genéricos e tratamento explícito de exceções." }
+      ],
+      "avancado": [
+        { "titulo": "Lambdas e Stream API", "descricao": "Transforme coleções com operações funcionais, filtros, agrupamentos e redução." },
+        { "titulo": "Concorrência e executores", "descricao": "Coordene tarefas com ExecutorService, Future e estruturas concorrentes." },
+        { "titulo": "Persistência com JDBC", "descricao": "Conecte a uma base relacional, execute consultas parametrizadas e gerencie transações." },
+        { "titulo": "Testes automatizados", "descricao": "Escreva testes unitários, organize fixtures e valide comportamento de classes." },
+        { "titulo": "JVM, desempenho e observabilidade", "descricao": "Analise heap, gargalos, logs e métricas antes de otimizar uma aplicação." }
+      ]
+    },
+    "desafios": {
+      "iniciante": [
+        { "titulo": "Calculadora de gastos da viagem", "descricao": "Leia o custo total e o número de viajantes e mostre a divisão por pessoa.", "objetivo": "Praticar entrada, conversão numérica, operadores e formatação monetária.", "habilidades": ["Scanner", "tipos numéricos", "aritmética", "printf"] },
+        { "titulo": "Resumo de temperaturas", "descricao": "Receba cinco temperaturas, armazene-as e exiba média, menor e maior valor.", "objetivo": "Criar um programa de console que percorra e resuma um conjunto de medidas.", "habilidades": ["arrays", "laços", "acumuladores", "métodos"] }
+      ],
+      "intermediario": [
+        { "titulo": "Catálogo de biblioteca", "descricao": "Modele livros e permita cadastrar, buscar por ISBN e listar títulos em ordem alfabética.", "objetivo": "Separar domínio e operações em classes, protegendo os dados do catálogo.", "habilidades": ["classes", "encapsulamento", "Collections", "comparators"] },
+        { "titulo": "Agenda de contatos tipada", "descricao": "Implemente uma agenda genérica que armazene contatos, rejeite identificadores repetidos e reporte buscas ausentes.", "objetivo": "Construir uma API reutilizável e previsível para uma coleção indexada.", "habilidades": ["generics", "Map", "exceções", "interfaces"] }
+      ],
+      "avancado": [
+        { "titulo": "Relatório de vendas com streams", "descricao": "Agrupe vendas por categoria, calcule totais e identifique os produtos mais vendidos a partir de uma coleção.", "objetivo": "Gerar um relatório funcional sem alterar os dados originais.", "habilidades": ["Stream API", "lambdas", "Collectors", "testes unitários"] },
+        { "titulo": "Processador concorrente de tarefas", "descricao": "Execute um lote de tarefas independentes com limite de concorrência e preserve a ordem dos resultados.", "objetivo": "Implementar processamento paralelo controlado com encerramento confiável do executor.", "habilidades": ["ExecutorService", "Future", "concorrência", "tratamento de falhas"] }
+      ]
+    }
+  },
+  "JavaScript": {
+    "descricao": "Explore JavaScript no navegador e no servidor, da linguagem fundamental a aplicações assíncronas e testáveis.",
+    "trilhas": {
+      "iniciante": [
+        { "titulo": "Console, navegador e primeiros scripts", "descricao": "Execute JavaScript no navegador e use as ferramentas de desenvolvedor." },
+        { "titulo": "Variáveis, valores e operadores", "descricao": "Use const e let, compreenda tipos, conversões e operadores." },
+        { "titulo": "Condições e laços", "descricao": "Controle decisões e repetições com if, switch e estruturas iterativas." },
+        { "titulo": "Funções e escopo", "descricao": "Declare funções, passe parâmetros e entenda escopo léxico." },
+        { "titulo": "Arrays, objetos e DOM", "descricao": "Modele dados simples e conecte uma página a eventos e elementos DOM." }
+      ],
+      "intermediario": [
+        { "titulo": "Métodos de arrays e imutabilidade", "descricao": "Transforme coleções com map, filter, reduce e cópias imutáveis." },
+        { "titulo": "Destructuring, spread e módulos", "descricao": "Estruture o código com módulos e sintaxe moderna de objetos e arrays." },
+        { "titulo": "Erros e validação de dados", "descricao": "Trate exceções e valide entradas em limites da aplicação." },
+        { "titulo": "Promises e async/await", "descricao": "Componha operações assíncronas e propague falhas corretamente." },
+        { "titulo": "Fetch API e interfaces de formulário", "descricao": "Consuma endpoints HTTP e atualize a interface conforme estados de carregamento." }
+      ],
+      "avancado": [
+        { "titulo": "Closures, protótipos e classes", "descricao": "Aplique closures e compreenda delegação por protótipos e classes." },
+        { "titulo": "Iteradores e generators", "descricao": "Crie sequências sob demanda e protocolos iteráveis." },
+        { "titulo": "Concorrência e filas assíncronas", "descricao": "Limite concorrência, cancele trabalho e coordenene tarefas assíncronas." },
+        { "titulo": "Desempenho e gerenciamento de memória", "descricao": "Identifique renders excessivos, retenção de memória e gargalos de execução." },
+        { "titulo": "Testes, segurança e arquitetura", "descricao": "Teste módulos isolados e reduza riscos de XSS, entradas inválidas e acoplamento." }
+      ]
+    },
+    "desafios": {
+      "iniciante": [
+        { "titulo": "Validador de inscrição em trilha", "descricao": "Leia nome e idade de um formulário e mostre uma mensagem clara quando os campos estiverem vazios ou inválidos.", "objetivo": "Criar interação acessível sem recarregar a página.", "habilidades": ["funções", "condicionais", "eventos DOM", "validação"] },
+        { "titulo": "Conversor de distância", "descricao": "Converta quilômetros em milhas e exiba o resultado arredondado ao selecionar uma opção.", "objetivo": "Praticar leitura de valores, cálculos e atualização do DOM.", "habilidades": ["tipos numéricos", "operadores", "event listeners", "Number"] }
+      ],
+      "intermediario": [
+        { "titulo": "Painel de busca de trilhas", "descricao": "Filtre uma lista de trilhas por texto e nível sem modificar o catálogo original.", "objetivo": "Compor transformações de array e manter a interface sincronizada com os dados.", "habilidades": ["filter", "map", "imutabilidade", "eventos"] },
+        { "titulo": "Formulário com validação assíncrona", "descricao": "Simule uma verificação de nome de usuário, indique carregamento, sucesso e erro e impeça envios duplicados.", "objetivo": "Modelar todos os estados de uma interação assíncrona.", "habilidades": ["Promises", "async/await", "try/catch", "estados de UI"] }
+      ],
+      "avancado": [
+        { "titulo": "Fila de tarefas com concorrência limitada", "descricao": "Execute funções assíncronas com um limite configurável e devolva resultados na ordem original.", "objetivo": "Controlar concorrência sem perder associação entre tarefa e resultado.", "habilidades": ["Promises", "filas", "concorrência", "testes"] },
+        { "titulo": "Cache LRU testável", "descricao": "Implemente get e put com capacidade máxima, atualização de recência e remoção do item menos usado.", "objetivo": "Criar uma estrutura eficiente com comportamento determinístico sob testes.", "habilidades": ["Map", "complexidade algorítmica", "encapsulamento", "testes unitários"] }
+      ]
+    }
+  },
+  "Python": {
+    "descricao": "Aprenda Python para automação, análise de dados e construção de aplicações claras e testáveis.",
+    "trilhas": {
+      "iniciante": [
+        { "titulo": "Instalação, REPL e scripts", "descricao": "Instale Python, execute scripts e explore o interpretador interativo." },
+        { "titulo": "Tipos, variáveis e expressões", "descricao": "Trabalhe com números, strings, conversões e operadores." },
+        { "titulo": "Condições e repetição", "descricao": "Controle decisões e iterações com if, for, while e range." },
+        { "titulo": "Listas, tuplas e dicionários", "descricao": "Escolha coleções adequadas e acesse seus elementos com segurança." },
+        { "titulo": "Funções e entrada do usuário", "descricao": "Defina funções, parâmetros, retornos e valide dados de entrada." }
+      ],
+      "intermediario": [
+        { "titulo": "Módulos, pacotes e ambientes virtuais", "descricao": "Organize código importável e isole dependências por projeto." },
+        { "titulo": "Arquivos, caminhos e formatos", "descricao": "Leia e grave arquivos com pathlib e gerenciadores de contexto." },
+        { "titulo": "Exceções e logging", "descricao": "Modele falhas esperadas, propague exceções e registre eventos." },
+        { "titulo": "Classes e composição", "descricao": "Modele objetos com atributos, métodos e composição." },
+        { "titulo": "Compreensões e biblioteca padrão", "descricao": "Transforme dados concisamente com comprehensions e módulos comuns." }
+      ],
+      "avancado": [
+        { "titulo": "Iteradores, generators e decorators", "descricao": "Implemente processamento sob demanda e abstrações reutilizáveis." },
+        { "titulo": "Type hints e contratos", "descricao": "Documente interfaces com anotações e valide-as com ferramentas estáticas." },
+        { "titulo": "Asyncio e concorrência", "descricao": "Coordene I/O assíncrona e selecione o modelo de concorrência apropriado." },
+        { "titulo": "Testes, fixtures e cobertura", "descricao": "Construa suítes confiáveis com pytest e isole dependências externas." },
+        { "titulo": "Empacotamento e desempenho", "descricao": "Prepare aplicações distribuíveis e meça gargalos antes de otimizar." }
+      ]
+    },
+    "desafios": {
+      "iniciante": [
+        { "titulo": "Resumo de trilha no terminal", "descricao": "Receba o nome de uma trilha e uma lista de módulos e imprima uma ficha formatada com a quantidade de tópicos.", "objetivo": "Consolidar entrada, coleções e formatação em um programa de console.", "habilidades": ["strings", "listas", "funções", "f-strings"] },
+        { "titulo": "Conversor de temperatura", "descricao": "Converta temperaturas entre Celsius e Fahrenheit e rejeite valores não numéricos.", "objetivo": "Praticar conversão, validação e retorno de valores.", "habilidades": ["tipos", "aritmética", "condicionais", "tratamento de entrada"] }
+      ],
+      "intermediario": [
+        { "titulo": "Relatório de inventário CSV", "descricao": "Leia itens de um CSV, some quantidades por categoria e grave um resumo em outro arquivo.", "objetivo": "Transformar dados de arquivo em relatório reproduzível.", "habilidades": ["csv", "pathlib", "dicionários", "context managers"] },
+        { "titulo": "Gerenciador de tarefas orientado a objetos", "descricao": "Crie tarefas com estado e vencimento e permita filtrar as pendentes por data.", "objetivo": "Separar modelo, regras de negócio e persistência em arquivos JSON.", "habilidades": ["classes", "datetime", "JSON", "exceções"] }
+      ],
+      "avancado": [
+        { "titulo": "Menor rota em mapa de trilhas", "descricao": "Encontre o menor caminho em um grafo não ponderado e retorne os pontos visitados.", "objetivo": "Implementar busca em largura e lidar com destinos inalcançáveis.", "habilidades": ["grafos", "BFS", "collections.deque", "complexidade"] },
+        { "titulo": "Cliente concorrente com limite de requisições", "descricao": "Consuma uma lista de URLs em paralelo, limite tarefas simultâneas e registre erros por URL.", "objetivo": "Construir um pipeline assíncrono que preserve resultados e reporte falhas.", "habilidades": ["asyncio", "semafóros", "exceções", "testes assíncronos"] }
+      ]
+    }
+  }
+}

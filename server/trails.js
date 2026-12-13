@@ -1,11 +1,23 @@
-const path = require('node:path');
-const { readFile } = require('node:fs/promises');
-
-const trailsFile = path.join(__dirname, '..', 'data', 'trilhas.json');
+const { getTechnology, getTechnologies } = require('./geodata');
 
 async function getTrails() {
-  const fileContent = await readFile(trailsFile, 'utf8');
-  return JSON.parse(fileContent);
+  const technologies = await getTechnologies();
+  return Promise.all(
+    technologies.map(async ({ nome }) => {
+      const technology = await getTechnology(nome);
+      return {
+        id: nome.toLocaleLowerCase('pt-BR').replace(/[^a-z0-9]+/g, '-'),
+        name: nome,
+        description: technology.descricao,
+        levels: Object.fromEntries(
+          Object.entries(technology.trilhas).map(([level, modules]) => [
+            level,
+            { modules },
+          ]),
+        ),
+      };
+    }),
+  );
 }
 
 async function displayTrail(trailName, output = console.log) {
@@ -13,19 +25,12 @@ async function displayTrail(trailName, output = console.log) {
     throw new TypeError('Informe o nome de uma trilha.');
   }
 
-  const trails = await getTrails();
-  const searchName = trailName.trim().toLocaleLowerCase('pt-BR');
-  const trail = trails.find(({ id, name }) =>
-    [id, name].some(
-      (value) =>
-        typeof value === 'string' &&
-        value.toLocaleLowerCase('pt-BR') === searchName,
-    ),
-  );
-
-  if (!trail) {
-    throw new Error(`Trilha "${trailName}" não encontrada.`);
-  }
+  const technology = await getTechnology(trailName);
+  const trail = {
+    tecnologia: technology.name,
+    descricao: technology.descricao,
+    trilhas: technology.trilhas,
+  };
 
   output(JSON.stringify(trail, null, 2));
   return trail;

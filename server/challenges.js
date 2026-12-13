@@ -1,9 +1,6 @@
-const path = require('node:path');
-const { readFile } = require('node:fs/promises');
+const { CatalogError, getTechnology, normalizeLevel } = require('./geodata');
 
-const challengesFile = path.join(__dirname, '..', 'data', 'challenges.json');
-
-class ChallengeNotFoundError extends Error {
+class ChallengeNotFoundError extends CatalogError {
   constructor(message) {
     super(message);
     this.name = 'ChallengeNotFoundError';
@@ -18,30 +15,19 @@ async function selectRandomChallenge(technology, level) {
     throw new TypeError('Informe um nível.');
   }
 
-  const fileContent = await readFile(challengesFile, 'utf8');
-  const challengeData = JSON.parse(fileContent);
-  const normalizedTechnology = technology.trim().toLocaleLowerCase('pt-BR');
-  const normalizedLevel = level.trim().toLocaleLowerCase('pt-BR');
-  const language = challengeData.find(
-    ({ language: name }) =>
-      name.toLocaleLowerCase('pt-BR') === normalizedTechnology,
-  );
-
-  if (!language) {
-    throw new ChallengeNotFoundError(
-      `Tecnologia "${technology}" não encontrada.`,
-    );
-  }
-
-  const challenges = language.levels[normalizedLevel];
+  const catalogTechnology = await getTechnology(technology);
+  const normalizedLevel = normalizeLevel(level);
+  const challenges = catalogTechnology.desafios[normalizedLevel];
   if (!Array.isArray(challenges) || challenges.length === 0) {
-    throw new ChallengeNotFoundError(
-      `Nível "${level}" não encontrado ou sem desafios para ${language.language}.`,
-    );
+    throw new ChallengeNotFoundError('Nenhum desafio disponível');
   }
 
   const randomIndex = Math.floor(Math.random() * challenges.length);
   return challenges[randomIndex];
 }
 
-module.exports = { selectRandomChallenge, ChallengeNotFoundError };
+module.exports = {
+  selectRandomChallenge,
+  ChallengeNotFoundError,
+  normalizeLevel,
+};

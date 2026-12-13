@@ -4,46 +4,50 @@
 geo-explorer/
 ├── bin/
 │   └── geo-explorer.js
-├── certificates/
-│   └── # PDFs gerados localmente
+├── certificates/             PDFs gerados localmente (ignorado pelo Git)
 ├── data/
-│   ├── challenges.json
-│   └── trilhas.json
+│   └── geodata.json          Catálogo único de tecnologias e conteúdo
 ├── docs/
 │   └── structure.md
+├── public/
+│   ├── index.html
+│   ├── script.js
+│   └── styles.css
 ├── server/
-│   ├── app.js
-│   ├── index.js
-│   ├── trails.js
-│   ├── challenges.js
-│   └── certificates.js
+│   ├── app.js                Aplicação Express, rotas e middleware
+│   ├── certificates.js       Geração de certificados PDF
+│   ├── challenges.js         Seleção de desafios
+│   ├── geodata.js            Acesso e normalização do catálogo
+│   ├── index.js              Inicialização e validação de ambiente
+│   └── trails.js             Consulta e apresentação de trilhas
 ├── tests/
-│   ├── trails.test.js
+│   ├── api.test.js
 │   ├── challenges.test.js
-│   └── certificates.test.js
+│   ├── certificates.test.js
+│   └── trails.test.js
+├── server.js                 Entrada do servidor (npm run server)
 └── package.json
 ```
 
-## Responsabilidades
+## Responsabilidades e dados
 
-- `bin/geo-explorer.js`: define os subcomandos `trilha`, `desafio` e
-  `certificado` usando Commander e delega às funções correspondentes em
-  `server/`.
-- `server/app.js` e `server/index.js`: definem e iniciam a API Express.
-- A API exige um token Bearer, limita requisições por IP e restringe corpos JSON
-  a 10 KB.
-- `server/`: regras de negócio e operações reutilizáveis, separadas por domínio.
-- `server/challenges.js`: seleção de um desafio aleatório por tecnologia e nível.
-- `server/certificates.js`: geração e gravação de certificados em PDF.
-- `certificates/`: destino dos PDFs gerados; os arquivos ficam locais e não são
-  incluídos no controle de versão.
-- `data/`: dados locais em JSON durante a etapa inicial; `trilhas.json` contém
-  as trilhas e `challenges.json` contém os desafios por linguagem e nível.
-- `tests/`: testes unitários e de integração em Jest para os módulos de `server/`
-  e as rotas da API.
-- `docs/`: documentação de uso, decisões e formatos de dados.
+- `data/geodata.json` é a fonte única de conteúdo. Cada tecnologia possui
+  descrição, trilhas e desafios em três níveis canônicos: `iniciante`,
+  `intermediario` e `avancado`.
+- Cada nível de trilha contém módulos ordenados com `titulo` e `descricao`.
+- Cada desafio contém `titulo`, `descricao`, `objetivo` e `habilidades`.
+- `server/geodata.js` concentra leitura de dados e resolução de tecnologia e
+  nível; CLI e API usam as mesmas funções de domínio.
+- `server/app.js` configura Express, autenticação Bearer, rate limit, CORS
+  opcional por allowlist e endpoints REST.
+- `server/index.js` verifica `API_TOKEN`, `HOST` e `PORT` antes de iniciar.
+  `server.js` é o entrypoint usado pelo script npm.
+- `public/` contém a interface Bootstrap 5 e seu cliente HTTP. O token permanece
+  somente em memória no navegador.
+- `certificates/` guarda PDFs gerados, sem incluí-los no controle de versão.
+- `tests/` contém testes Jest para domínio, API e integração de PDF real.
 
-## Uso da CLI
+## Comandos CLI
 
 ```sh
 npm run geo-explorer -- trilha JavaScript
@@ -51,13 +55,13 @@ npm run geo-explorer -- desafio Python iniciante
 npm run geo-explorer -- certificado "Ana Silva" JavaScript
 ```
 
-O comando `certificado` usa a data atual e imprime o caminho do PDF gerado.
+## API
 
-## API Express
+Endpoints principais: `GET /tecnologias`, `GET /trilha/:tecnologia`,
+`GET /trilha/:tecnologia/:nivel`, `GET /desafio/:tecnologia/:nivel` e
+`GET /certificado/:nome/:tecnologia`. Todas as rotas da API exigem autenticação
+Bearer. `WEB_ORIGIN` pode ser definido para permitir uma origem frontend
+específica; para uso local, a interface é servida pelo próprio Express.
 
-Inicie o servidor com `npm run server`. As rotas disponíveis são:
-
-- `GET /trilhas`: retorna `{ "trilhas": [...] }`.
-- `GET /desafio?tecnologia=Python&nivel=iniciante`: retorna um desafio aleatório.
-- `POST /certificado`: recebe `nomeAluno` e `trilhaConcluida` em JSON e retorna
-  os metadados do certificado PDF gerado.
+Consulte [README.md](../README.md) para exemplos de requisição, respostas e
+execução com navegador e Postman.

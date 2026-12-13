@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f7f2">
+    <meta name="api-base-url" content="">
+    <meta
+      name="description"
+      content="Explore trilhas de programação, pratique com desafios e celebre suas conquistas."
+    >
+    <title>Geo-Explorer — Aprenda no seu ritmo</title>
+    <link rel="stylesheet" href="/vendor/bootstrap/css/bootstrap.min.css">
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/vendor/bootstrap/js/bootstrap.bundle.min.js" defer></script>
+    <script src="/script.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell container-fluid p-0">
+      <aside class="sidebar" aria-label="Navegação principal">
+        <a class="brand" href="#" aria-label="Geo-Explorer início">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none">
+              <path d="M5 29.5 15 13l6.1 9.2 4.4-6.1L35 29.5H5Z" fill="currentColor"/>
+              <path d="m18.7 29.5 6.8-9.4 3.2 4.5-3.5 4.9h-6.5Z" fill="#BCE4B6"/>
+              <circle cx="29.5" cy="10.5" r="3.5" fill="#E9B961"/>
+            </svg>
+          </span>
+          <span class="brand-name">geo<span>explorer</span></span>
+        </a>
+
+        <div class="sidebar-label">ESPAÇO DE APRENDIZADO</div>
+        <nav class="side-nav">
+          <a class="nav-link active" href="#inicio">
+            <span class="nav-icon" aria-hidden="true">⌂</span>
+            <span>Visão geral</span>
+          </a>
+          <a class="nav-link" href="#trilhas">
+            <span class="nav-icon" aria-hidden="true">◈</span>
+            <span>Minhas trilhas</span>
+          </a>
+          <a class="nav-link" href="#desafios">
+            <span class="nav-icon" aria-hidden="true">⚡</span>
+            <span>Desafios</span>
+          </a>
+          <a class="nav-link" href="#certificados">
+            <span class="nav-icon" aria-hidden="true">✳</span>
+            <span>Certificados</span>
+          </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <div class="sidebar-tip">
+            <span class="tip-spark" aria-hidden="true">✦</span>
+            <p>Um passo de cada vez também leva longe.</p>
+            <span class="tip-caption">Continue explorando</span>
+          </div>
+          <div class="sidebar-foot">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="connection-label">API desconectada</span>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main-content" id="inicio">
+        <header class="topbar">
+          <div class="breadcrumb"><span>Geo-Explorer</span><span class="crumb-slash">/</span><strong>Visão geral</strong></div>
+          <div class="topbar-actions">
+            <span class="today-label" id="today-label"></span>
+            <button class="connect-button" id="open-token" type="button">
+              <span class="connect-indicator" aria-hidden="true"></span>
+              <span id="connect-button-label">Conectar API</span>
+              <span class="chevron" aria-hidden="true">⌄</span>
+            </button>
+          </div>
+        </header>
+
+        <section class="page-content container-fluid">
+          <div class="connection-panel card border-0 shadow-sm" id="connection-panel" hidden>
+            <div class="row align-items-center g-3">
+              <div class="connection-copy col-lg-6">
+                <span class="connection-icon" aria-hidden="true">⌘</span>
+                <div>
+                <strong>Conecte-se à sua API</strong>
+                <p>O token fica apenas nesta página e não é salvo no navegador.</p>
+                </div>
+              </div>
+              <form class="token-form col-lg-6" id="token-form">
+                <label class="sr-only" for="api-token">Token Bearer da API</label>
+                <input
+                  class="form-control"
+                  id="api-token"
+                  name="token"
+                  type="password"
+                  autocomplete="off"
+                  placeholder="Cole seu API_TOKEN"
+                  minlength="32"
+                  required
+                >
+                <button class="btn btn-success" type="submit">Conectar <span aria-hidden="true">→</span></button>
+              </form>
+              <p class="form-feedback col-lg-6 offset-lg-6" id="connection-feedback" role="status"></p>
+            </div>
+          </div>
+
+          <section class="welcome-row row g-0">
+            <div class="col-md-7">
+              <div class="eyebrow"><span class="eyebrow-line"></span> SEU PRÓXIMO CAPÍTULO COMEÇA AQUI</div>
+              <h1>Aprender também<br>é uma <span>aventura.</span></h1>
+              <p class="welcome-description">Explore novas tecnologias, pratique com desafios e descubra até onde você pode chegar.</p>
+              <a class="text-link" href="#trilhas">Encontrar minha próxima trilha <span aria-hidden="true">↗</span></a>
+            </div>
+            <div class="hero-art col-md-5" aria-hidden="true">
+              <div class="hero-sun"></div>
+              <div class="hero-orbit orbit-one"></div>
+              <div class="hero-orbit orbit-two"></div>
+              <div class="hero-mountain mountain-back"></div>
+              <div class="hero-mountain mountain-front"></div>
+              <div class="hero-trail"></div>
+              <div class="hero-art-label"><span></span> EXPLORE SEM LIMITES</div>
+              <div class="hero-coordinate">45° 31' N&nbsp; · &nbsp;122° 40' W</div>
+            </div>
+          </section>
+
+          <section class="stats-grid row g-3" aria-label="Resumo de aprendizado">
+            <div class="col-12 col-sm-4">
+              <article class="stat-card card h-100">
+                <span class="stat-icon icon-mint" aria-hidden="true">◈</span>
+                <div><span class="stat-label">TRILHAS DISPONÍVEIS</span><strong id="trail-count">—</strong><span class="stat-foot">caminhos para explorar</span></div>
+                <span class="stat-arrow" aria-hidden="true">↗</span>
+              </article>
+            </div>
+            <div class="col-12 col-sm-4">
+              <article class="stat-card card h-100">
+                <span class="stat-icon icon-peach" aria-hidden="true">⚡</span>
+                <div><span class="stat-label">DESAFIOS</span><strong id="challenge-count">—</strong><span class="stat-foot">exercícios para praticar</span></div>
+                <span class="stat-arrow" aria-hidden="true">↗</span>
+              </article>
+            </div>
+            <div class="col-12 col-sm-4">
+              <article class="stat-card card h-100">
+                <span class="stat-icon icon-lilac" aria-hidden="true">✳</span>
+                <div><span class="stat-label">NÍVEIS POR TRILHA</span><strong>03</strong><span class="stat-foot">do primeiro passo ao avançado</span></div>
+                <span class="stat-arrow" aria-hidden="true">↗</span>
+              </article>
+            </div>
+          </section>
+
+          <section class="section-block" id="trilhas">
+            <div class="section-heading">
+              <div>
+                <div class="eyebrow">ESCOLHA SEU CAMINHO</div>
+                <h2>Trilhas para explorar <span class="heading-spark" aria-hidden="true">✳</span></h2>
+                <p class="section-subtitle">Aprendizado organizado para acompanhar sua jornada.</p>
+              </div>
+              <span class="section-count" id="trail-section-count">03 TRILHAS</span>
+            </div>
+            <div class="trail-grid row g-3" id="trail-grid" aria-live="polite">
+              <div class="loading-card"><span class="loader"></span>Conecte à API para carregar as trilhas</div>
+            </div>
+          </section>
+
+          <section class="lower-grid row g-3">
+            <article class="challenge-panel col-12 col-xl-6" id="desafios">
+              <div class="panel-topline"><span class="panel-kicker"><span class="panel-kicker-dot"></span> SESSÃO DE PRÁTICA</span><span class="panel-decoration" aria-hidden="true">✳</span></div>
+              <h2>Um desafio,<br><span>uma nova conquista.</span></h2>
+              <p class="panel-description">Coloque seu conhecimento em movimento. Escolha uma linguagem e um nível para sortear seu próximo desafio.</p>
+              <form id="challenge-form" class="challenge-form row g-2">
+                <label class="col-12 col-sm-6">
+                  <span>TECNOLOGIA</span>
+                  <select class="form-select" id="challenge-technology" name="tecnologia">
+                  </select>
+                </label>
+                <label class="col-12 col-sm-6">
+                  <span>NÍVEL</span>
+                  <select class="form-select" id="challenge-level" name="nivel">
+                  </select>
+                </label>
+                <div class="col-12">
+                  <button class="button button-lime btn" type="submit">Sortear desafio <span aria-hidden="true">↗</span></button>
+                </div>
+              </form>
+              <div class="challenge-result" id="challenge-result" aria-live="polite" hidden></div>
+              <p class="api-feedback" id="challenge-feedback" role="status"></p>
+            </article>
+
+            <article class="certificate-panel col-12" id="certificados">
+              <div class="certificate-shell card border-0">
+                <div class="row g-4 align-items-center">
+                  <div class="certificate-editor col-12 col-xl-4">
+                    <div class="certificate-top">
+                      <span class="certificate-icon" aria-hidden="true">✳</span>
+                      <span class="certificate-tag">MARQUE SUA CONQUISTA</span>
+                    </div>
+                    <h2>Você chegou<br>até aqui. <span>Celebre.</span></h2>
+                    <p>Personalize a prévia e gere seu certificado de conclusão em PDF.</p>
+                    <form id="certificate-form" class="certificate-form row g-3">
+                      <label class="col-12">
+                        <span>NOME NO CERTIFICADO</span>
+                        <input class="form-control" id="student-name" name="nomeAluno" type="text" maxlength="120" placeholder="Ex.: Alex Silva" required>
+                      </label>
+                      <label class="col-12">
+                        <span>TRILHA CONCLUÍDA</span>
+                        <select class="form-select" id="certificate-trail" name="trilhaConcluida" required>
+                          <option value="" disabled selected>Selecione uma trilha</option>
+                        </select>
+                      </label>
+                      <div class="col-12">
+                        <button class="button button-dark btn certificate-submit" type="submit">Gerar certificado <span aria-hidden="true">→</span></button>
+                      </div>
+                    </form>
+                    <div class="certificate-result" id="certificate-result" aria-live="polite" hidden></div>
+                    <p class="api-feedback" id="certificate-feedback" role="status"></p>
+                  </div>
+                  <div class="col-12 col-xl-8">
+                    <div class="certificate-preview" aria-label="Prévia visual do certificado">
+                      <div class="certificate-inner">
+                        <div class="certificate-ornament ornament-top" aria-hidden="true">✦　◆　✦</div>
+                        <div class="preview-brand"><span class="preview-brand-mark" aria-hidden="true">⌁</span> GEO-EXPLORER</div>
+                        <div class="preview-overline">CERTIFICADO DE CONCLUSÃO</div>
+                        <div class="preview-intro">Certificamos com orgulho que</div>
+                        <div class="preview-student" id="preview-student">Seu nome aqui</div>
+                        <div class="preview-rule"><span>✦</span></div>
+                        <div class="preview-copy">concluiu com êxito a trilha de aprendizagem</div>
+                        <div class="preview-trail" id="preview-trail">Sua trilha</div>
+                        <div class="preview-date" id="preview-date"></div>
+                        <div class="preview-signature-row">
+                          <div class="preview-signature"><span class="signature-script">Geo-Explorer</span><span class="signature-line"></span><span>PLATAFORMA DE APRENDIZADO</span></div>
+                          <div class="preview-seal" aria-label="Selo de conclusão"><span>G</span><small>CONCLUÍDO</small></div>
+                          <div class="preview-serial"><span>REGISTRO DIGITAL</span><strong id="preview-serial">GE · PENDENTE</strong></div>
+                        </div>
+                        <div class="certificate-ornament ornament-bottom" aria-hidden="true">✦　◆　✦</div>
+                      </div>
+                    </div>
+                    <p class="preview-caption"><span aria-hidden="true">◉</span> Prévia ilustrativa. O PDF final inclui os dados de emissão.</p>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </section>
+
+          <footer class="page-footer">
+            <span>Feito para quem gosta de descobrir o próximo passo.</span>
+            <span>GEO-EXPLORER <span class="footer-dot">·</span> APRENDA NO SEU RITMO</span>
+          </footer>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>
